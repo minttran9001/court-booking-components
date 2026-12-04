@@ -1,4 +1,4 @@
-# @minttran9001/court-booking-components
+# @minttran.9002/court-booking-components
 
 Shared domain code and UI for the court booking apps: the booking site (`web-app`) and the host dashboard (`host-app`). Anything both apps can use lives here: types, constants, utils, API helpers, form schemas, hooks, the shadcn-style UI kit, presentational domain components, and the Tailwind theme.
 
@@ -47,8 +47,8 @@ Everything else imports from `@/shared/*`. ESLint `no-restricted-imports` reject
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@minttran9001/court-booking-components/theme.css";
-@source "../../node_modules/@minttran9001/court-booking-components/dist";
+@import "@minttran.9002/court-booking-components/theme.css";
+@source "../../node_modules/@minttran.9002/court-booking-components/dist";
 ```
 
 ### SharedUiProvider
@@ -130,7 +130,7 @@ npm run build
 From `web-app` or `host-app`:
 
 ```json
-"@minttran9001/court-booking-components": "file:../../court-booking-components"
+"@minttran.9002/court-booking-components": "file:../../court-booking-components"
 ```
 
 Both apps set `install-links=true` in `.npmrc`, so npm copies the package into `node_modules` instead of symlinking it. That keeps a single copy of React and lets Turbopack bundle it without widening the workspace root.
@@ -150,6 +150,6 @@ npm login
 npm publish --access public
 ```
 
-Then depend on the version, for example `"@minttran9001/court-booking-components": "0.1.0"`, and remove `.npmrc` from the apps. The package name is scoped to the npm user `minttran9001`. To rename it, change `name` here and the files listed under "Using it in an app".
+Then depend on the version, for example `"@minttran.9002/court-booking-components": "0.1.1"`, and remove `.npmrc` from the apps. The package name is scoped to the npm user `minttran.9002`. To rename it, change `name` here and the files listed under "Using it in an app".
 
 Repository: https://github.com/minttran9001/court-booking-components

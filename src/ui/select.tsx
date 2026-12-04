@@ -176,8 +176,14 @@ function SelectScrollDownButton({
   )
 }
 
+type SelectCoreItem = {
+  label: string;
+  value: string;
+  disabled?: boolean;
+}
+
 type SelectCoreProps = {
-  items: { label: string, value: string }[];
+  items: SelectCoreItem[];
   placeholder?: string;
   onChange?: (value: string) => void;
   value?: string;
@@ -200,7 +206,7 @@ function SelectCore({ items, placeholder = "Select an option", onChange, value, 
       <SelectContent>
         <SelectGroup>
           {items.map((item) => (
-            <SelectItem key={item.value} value={item.value}>
+            <SelectItem key={item.value} value={item.value} disabled={item.disabled}>
               {item.label}
             </SelectItem>
           ))}
@@ -223,3 +229,5 @@ export {
   SelectValue,
   SelectCore,
 }
+
+export type { SelectCoreItem, SelectCoreProps }

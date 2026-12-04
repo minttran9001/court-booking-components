@@ -1,6 +1,6 @@
 {
-  "name": "@minttran9001/court-booking-components",
-  "version": "0.1.0",
+  "name": "@minttran.9002/court-booking-components",
+  "version": "0.1.1",
   "description": "Shared types, utilities, schemas, hooks, UI kit, and domain components for the court booking apps.",
   "type": "module",
   "sideEffects": [

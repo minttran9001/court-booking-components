@@ -12,6 +12,7 @@ import type { BaseFieldProps } from "./types";
 export type FieldSelectOption = {
   label: string;
   value: string;
+  disabled?: boolean;
 };
 
 export type FieldSelectComponentProps = {
