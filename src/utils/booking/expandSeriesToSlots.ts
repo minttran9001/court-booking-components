@@ -24,6 +24,38 @@ export function endOfMonth(date: Date): Date {
   return value;
 }
 
+/** Calendar-week rows a month spans when weeks start on Sunday (4–6). */
+export const MAX_WEEKS_PER_MONTH = 6;
+
+/**
+ * The `{ week, day }` cell a date occupies in its month's Sunday-start grid,
+ * matching the shape of `RecurrenceRule.weeks`.
+ */
+export function weekCellOf(date: Date): { week: number; day: number } {
+  const monthStart = startOfMonth(date);
+  return {
+    week: Math.floor((date.getDate() - 1 + monthStart.getDay()) / 7) + 1,
+    day: date.getDay(),
+  };
+}
+
+/**
+ * The days that exist in both the picked range, never earlier than
+ * `notBefore` when given. Series expansion only produces dates in it.
+ */
+function expansionRange(
+  startDate: Date,
+  endDate: Date,
+  notBefore?: Date,
+): { from: Date; to: Date } {
+  const start = normalizeToDay(startDate);
+  const floor = notBefore ? normalizeToDay(notBefore) : undefined;
+  return {
+    from: floor && floor > start ? floor : start,
+    to: normalizeToDay(endDate),
+  };
+}
+
 function dayKey(date: Date): string {
   return `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
 }
@@ -59,14 +91,14 @@ export function expandSeriesToSlots(
   timeSlots: SeriesTimeSlot[],
   startDate: Date,
   endDate: Date,
+  notBefore?: Date,
 ): ExpandedSlot[] {
-  const rangeStart = startOfMonth(startDate);
-  const rangeEnd = endOfMonth(endDate);
+  const { from, to } = expansionRange(startDate, endDate, notBefore);
   const slots: ExpandedSlot[] = [];
-  const current = new Date(rangeStart);
+  const current = new Date(from);
   const matches = matchingDayKeys(rules);
 
-  while (current <= rangeEnd) {
+  while (current <= to) {
     if (matches.has(dayKey(current))) {
       for (const timeSlot of timeSlots) {
         slots.push({
@@ -87,13 +119,13 @@ export function findFirstMatchingDate(
   rules: RecurrenceRule[],
   startDate: Date,
   endDate: Date,
+  notBefore?: Date,
 ): Date | undefined {
-  const rangeStart = startOfMonth(startDate);
-  const rangeEnd = endOfMonth(endDate);
-  const current = new Date(rangeStart);
+  const { from, to } = expansionRange(startDate, endDate, notBefore);
+  const current = new Date(from);
   const matches = matchingDayKeys(rules);
 
-  while (current <= rangeEnd) {
+  while (current <= to) {
     if (matches.has(dayKey(current))) {
       return normalizeToDay(current);
     }
