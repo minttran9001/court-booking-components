@@ -4,7 +4,7 @@ export const recurrenceRuleSchema = z.object({
   month: z.date(),
   weeks: z.array(
     z.object({
-      week: z.number().min(1).max(5),
+      week: z.number().min(1).max(6),
       days: z.array(z.number().min(0).max(6)),
     }),
   ),
